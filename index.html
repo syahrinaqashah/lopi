@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Girlfriend 💕</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #ffb6d9, #ffcce6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Comic Neue', cursive;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background-color: white;
+            padding: 50px 30px; /* padding responsive */
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.4);
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+        }
+
+        h1 {
+            color: #ff4da6;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+        }
+
+        p {
+            color: #cc0066;
+            margin-bottom: 30px;
+            font-size: 1.5em;
+        }
+
+        button {
+            background-color: #ff66b2;
+            border: none;
+            padding: 18px 40px;
+            font-size: 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            color: white;
+            transition: 0.3s;
+            box-shadow: 
+                0 0 15px rgba(255, 105, 180, 0.8),
+                0 0 30px rgba(255, 105, 180, 0.6),
+                0 8px 20px rgba(255, 105, 180, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        button:hover {
+            background-color: #ff3385;
+            transform: scale(1.1);
+            box-shadow: 
+                0 0 25px rgba(255, 20, 147, 1),
+                0 0 50px rgba(255, 20, 147, 0.8),
+                0 12px 25px rgba(255, 20, 147, 0.6);
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 
+                    0 0 10px rgba(255, 105, 180, 0.6),
+                    0 0 20px rgba(255, 105, 180, 0.4);
+            }
+            50% {
+                box-shadow: 
+                    0 0 30px rgba(255, 105, 180, 1),
+                    0 0 50px rgba(255, 105, 180, 0.9);
+            }
+            100% {
+                box-shadow: 
+                    0 0 10px rgba(255, 105, 180, 0.6),
+                    0 0 20px rgba(255, 105, 180, 0.4);
+            }
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            color: pink;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh); opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto 0 auto;
+            border-collapse: collapse;
+            background: #ffe6f2;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ffb6d9;
+            color: #cc0066;
+            font-size: 1em;
+        }
+
+        th {
+            background-color: #ff99cc;
+            color: white;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Responsive text on small screens */
+        @media (max-width: 400px) {
+            h1 { font-size: 2em; }
+            p { font-size: 1.2em; }
+            button { padding: 12px 25px; font-size: 16px; }
+            th, td { font-size: 0.9em; padding: 8px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>hi sayang 💖</h1>
+        <p>ucop mintak maaf</p>
+        <button onclick="openLove()">💌</button>
+        </table>
+    </div>
+
+    <script>
+        function openLove() {
+            window.location.href = "love.html";
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💗";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 25 + 20) + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>

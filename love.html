@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💞</title>
+
+    <!-- Google Font for consistent look -->
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #ffe6f2, #ffd6eb);
+            font-family: 'Comic Neue', cursive;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* FULL WIDTH LAYOUT PHONE */
+        .gallery {
+            margin: 20px auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        /* Top 2 images side by side */
+        .top-images {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .top-images img {
+            width: 45%;
+            max-width: 200px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.5);
+            transition: 0.3s;
+        }
+
+        .top-images img:hover {
+            transform: scale(1.05);
+        }
+
+        /* LOVE MESSAGE BOX */
+        .love-box {
+            background: white;
+            padding: 40px 25px; /* lebih lebar dan besar */
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+            color: #cc0066;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .love-box h1 {
+            color: #a00050;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .love-box p {
+            font-size: 16px;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        /* Small Back Button */
+        .back-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 7px 15px;
+            font-size: 14px;
+            background-color: #ff66a3;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+
+        .back-button:hover {
+            background-color: #ff3399;
+        }
+
+        /* Falling hearts */
+        .heart {
+            position: absolute;
+            top: -10px;
+            color: pink;
+            font-size: 20px;
+            animation: fall linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- AUTO PLAY MUSIC -->
+    <audio id="bgMusic" autoplay loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- IMAGES + TEXT LAYOUT -->
+    <div class="gallery">
+        <!-- Top 2 images side by side -->
+        <div class="top-images">
+            <img src="pic1.jpg" alt="pic1">
+            <img src="pic2.jpg" alt="pic2">
+        </div>
+
+        <!-- Kotak teks tengah -->
+        <div class="love-box">
+            <h1>Hi Sayang 💖</h1>
+            <p>My love, I’m truly sorry for all the times I lost my temper, shouted at you, or made you feel sad and moody. I know my words and actions have hurt you, and I deeply regret causing you pain. I never want you to feel unloved or unappreciated, because you mean the world to me. Every time I see the effect of my mistakes on you, I feel a heavy weight in my heart, and I wish I could take back every harsh word and angry moment.</p>
+            <p>Please forgive me for being impatient, for letting my emotions get the better of me, and for not always showing you the love and care you deserve. I promise to work on myself, to be more understanding, gentle, and patient, and to cherish you in ways that make you feel safe, happy, and loved every single day. You are my heart, my happiness, and my everything, and I can’t bear the thought of hurting you again.</p>
+            <p>I love you sayang 🥺💗</p>
+        </div>
+
+        <!-- Small Back Button -->
+        <a href="index.html" class="back-button">Back to Home</a>
+    </div>
+
+    <script>
+        const music = document.getElementById("bgMusic");
+
+        // Force autoplay if browser blocks
+        window.addEventListener("load", function() {
+            music.play().catch(() => {
+                document.body.addEventListener("click", function() {
+                    music.play();
+                }, { once: true });
+            });
+        });
+
+        // Falling hearts
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💗";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 25 + 20) + "px"; // lebih besar
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300); // lebih ramai hearts
+    </script>
+
+</body>
+</html>
